@@ -13,15 +13,9 @@ cask "spacewise" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "Spacewise.app"
-
-  # Not notarized yet: without this, macOS blocks the first launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Spacewise.app"]
-  end
 
   uninstall launchctl: "Spacewise",
             quit:      "app.spacewise.desktop"
@@ -38,7 +32,10 @@ cask "spacewise" do
   ]
 
   caveats <<~EOS
-    Give Spacewise Full Disk Access so it can measure the Trash, Mail and app data:
+    Spacewise is not notarized yet, so macOS blocks the first launch.
+    Open System Settings → Privacy & Security and click "Open Anyway".
+
+    Then give Spacewise Full Disk Access so it can measure the Trash, Mail and app data:
       System Settings → Privacy & Security → Full Disk Access
   EOS
 end
