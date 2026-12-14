@@ -17,19 +17,20 @@ cask "spacewise" do
 
   app "Spacewise.app"
 
-  uninstall launchctl: "Spacewise",
-            quit:      "app.spacewise.desktop"
+  # No launchctl here: uninstall also runs on every upgrade and would delete the login item.
+  uninstall quit: "app.spacewise.desktop"
 
-  zap trash: [
-    "~/Library/Application Support/app.spacewise.desktop",
-    "~/Library/Caches/app.spacewise.desktop",
-    "~/Library/Caches/spacewise",
-    "~/Library/LaunchAgents/Spacewise.plist",
-    "~/Library/Preferences/app.spacewise.desktop.plist",
-    "~/Library/Saved Application State/app.spacewise.desktop.savedState",
-    "~/Library/WebKit/app.spacewise.desktop",
-    "~/Library/WebKit/spacewise",
-  ]
+  zap launchctl: "Spacewise",
+      trash:     [
+        "~/Library/Application Support/app.spacewise.desktop",
+        "~/Library/Caches/app.spacewise.desktop",
+        "~/Library/Caches/spacewise",
+        "~/Library/LaunchAgents/Spacewise.plist",
+        "~/Library/Preferences/app.spacewise.desktop.plist",
+        "~/Library/Saved Application State/app.spacewise.desktop.savedState",
+        "~/Library/WebKit/app.spacewise.desktop",
+        "~/Library/WebKit/spacewise",
+      ]
 
   caveats <<~EOS
     Spacewise is not notarized yet, so macOS blocks the first launch.
