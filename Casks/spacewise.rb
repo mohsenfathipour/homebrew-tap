@@ -1,6 +1,6 @@
 cask "spacewise" do
-  version "0.2.0"
-  sha256 "ffdcea450c67f756d8d021c7aa9f84a418733b937bf5c4f9df954d0ebbc41225"
+  version "0.2.1"
+  sha256 "34a090c89e653c3d1ff82c8c1066f05d6ac6ef0f5429246781ba225c35838f38"
 
   url "https://github.com/mohsenfathipour/Spacewise/releases/download/v#{version}/Spacewise_#{version}_aarch64.dmg"
   name "Spacewise"
